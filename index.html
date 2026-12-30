@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia | Fine Jewelry Collection</title>
+  <meta name="description" content="Discover timeless fine jewelry by Aurelia — necklaces, rings, earrings and bracelets." />
+  <style>
+    :root {
+      --ink: #25211d;
+      --muted: #746b62;
+      --cream: #f8f5ef;
+      --gold: #b78b48;
+      --line: #e6ded2;
+      --white: #fffdf9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Georgia", "Times New Roman", serif; color: var(--ink); background: var(--white); }
+    a { color: inherit; text-decoration: none; }
+    .announcement { text-align: center; padding: 10px; background: var(--ink); color: #f7ead4; font: 11px/1.4 Arial, sans-serif; letter-spacing: 2px; text-transform: uppercase; }
+    header { height: 78px; padding: 0 7%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); background: var(--white); }
+    .logo { font-size: 28px; letter-spacing: 5px; font-weight: normal; }
+    .logo span { color: var(--gold); }
+    nav { display: flex; gap: 30px; font: 11px Arial, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; }
+    nav a:hover { color: var(--gold); }
+    .nav-right { font: 12px Arial, sans-serif; letter-spacing: 1px; }
+    .hero { min-height: 590px; display: grid; grid-template-columns: 1fr 1fr; background: var(--cream); }
+    .hero-copy { padding: 90px 10% 80px 14%; display: flex; flex-direction: column; justify-content: center; }
+    .eyebrow { font: 11px Arial, sans-serif; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; }
+    h1 { font-size: clamp(42px, 5vw, 68px); line-height: 1.08; font-weight: normal; letter-spacing: -1.5px; }
+    h1 em { color: var(--gold); font-weight: normal; }
+    .hero-copy p { margin: 25px 0 32px; max-width: 390px; font: 15px/1.8 Arial, sans-serif; color: var(--muted); }
+    .button { display: inline-block; align-self: flex-start; padding: 15px 27px; background: var(--ink); color: white; border: 1px solid var(--ink); font: 11px Arial, sans-serif; letter-spacing: 2px; text-transform: uppercase; transition: .25s; cursor: pointer; }
+    .button:hover { background: var(--gold); border-color: var(--gold); }
+    .hero-image { min-height: 590px; background: linear-gradient(0deg, rgba(36,28,20,.08), rgba(36,28,20,.08)), url('https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1400&q=85') center/cover; }
+    .intro { text-align: center; padding: 82px 20px 50px; }
+    .intro h2 { font-size: 38px; font-weight: normal; margin-bottom: 15px; }
+    .intro p { font: 13px/1.8 Arial, sans-serif; color: var(--muted); max-width: 520px; margin: auto; }
+    .products { padding: 0 7% 90px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .product-card { min-width: 0; }
+    .product-image { height: 310px; background: #eee8df; overflow: hidden; position: relative; }
+    .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; display: block; }
+    .product-card:hover img { transform: scale(1.05); }
+    .tag { position: absolute; top: 13px; left: 13px; background: var(--white); padding: 7px 10px; font: 9px Arial, sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+    .product-info { padding: 17px 3px; }
+    .product-info h3 { font-size: 18px; font-weight: normal; }
+    .product-info p { margin-top: 8px; color: var(--muted); font: 12px Arial, sans-serif; }
+    .price { margin-top: 10px; color: var(--gold); font: 13px Arial, sans-serif; }
+    .story { display: grid; grid-template-columns: 1fr 1fr; background: #f1e9dd; }
+    .story-image { min-height: 440px; background: url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1200&q=85') center/cover; }
+    .story-copy { padding: 70px 12%; display: flex; flex-direction: column; justify-content: center; }
+    .story-copy h2 { font-size: 42px; line-height: 1.15; font-weight: normal; }
+    .story-copy p { color: var(--muted); font: 14px/1.9 Arial, sans-serif; margin: 22px 0 28px; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); padding: 50px 7%; text-align: center; gap: 25px; border-bottom: 1px solid var(--line); }
+    .feature-symbol { color: var(--gold); font-size: 25px; margin-bottom: 13px; }
+    .features h3 { font-size: 17px; font-weight: normal; margin-bottom: 8px; }
+    .features p { font: 12px/1.7 Arial, sans-serif; color: var(--muted); }
+    .newsletter { background: var(--cream); text-align: center; padding: 65px 20px; }
+    .newsletter h2 { font-size: 34px; font-weight: normal; }
+    .newsletter p { font: 13px Arial, sans-serif; color: var(--muted); margin: 14px 0 25px; }
+    .newsletter form { display: flex; max-width: 440px; margin: auto; }
+    .newsletter input { flex: 1; min-width: 0; border: 1px solid #d8cdbd; background: white; padding: 14px; font: 12px Arial, sans-serif; outline: none; }
+    .newsletter button { border: 0; padding: 0 20px; background: var(--ink); color: white; font: 10px Arial, sans-serif; letter-spacing: 1px; cursor: pointer; }
+    footer { background: var(--ink); color: #f7ead4; padding: 35px 7%; display: flex; justify-content: space-between; align-items: center; gap: 20px; font: 11px Arial, sans-serif; letter-spacing: 1px; }
+    footer .logo { font-size: 21px; }
+    .socials { display: flex; gap: 20px; }
+    @media (max-width: 900px) {
+      nav { gap: 15px; }
+      .products { grid-template-columns: repeat(2, 1fr); }
+      .product-image { height: 340px; }
+      .hero-copy { padding-left: 8%; }
+    }
+    @media (max-width: 640px) {
+      header { height: auto; padding: 20px 5%; flex-wrap: wrap; gap: 15px; }
+      .logo { font-size: 23px; }
+      nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; font-size: 9px; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { padding: 65px 8%; }
+      .hero-image { min-height: 390px; }
+      .intro { padding-top: 60px; }
+      .intro h2 { font-size: 30px; }
+      .products { padding: 0 5% 60px; gap: 14px; }
+      .product-image { height: 230px; }
+      .product-info h3 { font-size: 16px; }
+      .story { grid-template-columns: 1fr; }
+      .story-image { min-height: 320px; }
+      .story-copy { padding: 55px 8%; }
+      .story-copy h2 { font-size: 34px; }
+      .features { grid-template-columns: 1fr; padding: 45px 8%; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Complimentary shipping on orders over $150</div>
+  <header>
+    <a class="logo" href="#home">AURE<span>L</span>IA</a>
+    <nav aria-label="Main navigation">
+      <a href="#collection">Collection</a>
+      <a href="#story">Our Story</a>
+      <a href="#craft">Craftsmanship</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">♡ &nbsp; BAG (0)</div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">The art of adornment</div>
+        <h1>Jewelry that<br />holds <em>meaning.</em></h1>
+        <p>Timeless pieces, thoughtfully crafted. Discover the little luxuries that make every moment unforgettable.</p>
+        <a class="button" href="#collection">Explore the collection</a>
+      </div>
+      <div class="hero-image" role="img" aria-label="Elegant gold jewelry styled on a warm neutral background"></div>
+    </section>
+
+    <section class="intro" id="collection">
+      <div class="eyebrow">Curated for you</div>
+      <h2>Our Signature Collection</h2>
+      <p>Every piece tells a story. Find your favorite, from everyday essentials to statement treasures.</p>
+    </section>
+
+    <section class="products" aria-label="Featured jewelry">
+      <article class="product-card">
+        <div class="product-image"><span class="tag">Bestseller</span><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80" alt="Gold necklace" onerror="this.src='https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=80'"></div>
+        <div class="product-info"><h3>The Sol Necklace</h3><p>18k gold vermeil</p><div class="price">$128</div></div>
+      </article>
+      <article class="product-card">
+        <div class="product-image"><span class="tag">New</span><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=80" alt="Gold ring"></div>
+        <div class="product-info"><h3>Étoile Ring</h3><p>Gold &amp; brilliant zircon</p><div class="price">$95</div></div>
+      </article>
+      <article class="product-card">
+        <div class="product-image"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80" alt="Elegant earrings"></div>
+        <div class="product-info"><h3>Petal Earrings</h3><p>Polished gold finish</p><div class="price">$110</div></div>
+      </article>
+      <article class="product-card">
+        <div class="product-image"><span class="tag">Limited</span><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=80" alt="Gold bracelet"></div>
+        <div class="product-info"><h3>Celeste Bracelet</h3><p>Delicate chain bracelet</p><div class="price">$142</div></div>
+      </article>
+    </section>
+
+    <section class="story" id="story">
+      <div class="story-image" role="img" aria-label="Delicate jewelry detail"></div>
+      <div class="story-copy">
+        <div class="eyebrow">Made to be treasured</div>
+        <h2>Beauty in every<br /><em>little detail.</em></h2>
+        <p>At Aurelia, we believe jewelry is more than an accessory. It is a memory, a celebration, and a reflection of you. Our designs blend modern elegance with enduring craftsmanship.</p>
+        <a class="button" href="#craft">Discover our story</a>
+      </div>
+    </section>
+
+    <section class="features" id="craft">
+      <div><div class="feature-symbol">✧</div><h3>Thoughtful Craft</h3><p>Carefully selected materials and details made to last.</p></div>
+      <div><div class="feature-symbol">◇</div><h3>Timeless Design</h3><p>Elegant, versatile pieces for every chapter of life.</p></div>
+      <div><div class="feature-symbol">♡</div><h3>Gift-Ready</h3><p>Beautiful packaging to make every unboxing special.</p></div>
+    </section>
+
+    <section class="newsletter" id="contact">
+      <div class="eyebrow">A little golden note</div>
+      <h2>Stay in the loop</h2>
+      <p>Be the first to discover new collections and exclusive offers.</p>
+      <form id="newsletterForm">
+        <input type="email" id="email" placeholder="Your email address" required aria-label="Your email address" />
+        <button type="submit">SUBSCRIBE</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <a class="logo" href="#home">AURE<span>L</span>IA</a>
+    <div>© <span id="year"></span> AURELIA JEWELRY. ALL RIGHTS RESERVED.</div>
+    <div class="socials"><a href="#contact">INSTAGRAM</a><a href="#contact">PINTEREST</a></div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('newsletterForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      if (email) {
+        alert('Thank you for subscribing! (Demo form — connect it to your email service to collect subscribers.)');
+        this.reset();
+      }
+    });
+  </script>
+</body>
+</html>
